@@ -1,0 +1,13 @@
+'use strict';
+const router = require('express').Router();
+const { authenticate, optionalAuth } = require('../middleware/auth.middleware');
+const { createContent, getContent, listByGenre, listByType, rateContent, addToWatchlist, getWatchlist, removeFromWatchlist } = require('../controllers/content.controller');
+router.post('/', authenticate, createContent);
+router.get('/genre/:genre', listByGenre);
+router.get('/type/:type', listByType);
+router.get('/:contentId', optionalAuth, getContent);
+router.post('/:contentId/rate', authenticate, rateContent);
+router.get('/watchlist/me', authenticate, getWatchlist);
+router.post('/watchlist/me', authenticate, addToWatchlist);
+router.delete('/watchlist/me/:contentId', authenticate, removeFromWatchlist);
+module.exports = router;
